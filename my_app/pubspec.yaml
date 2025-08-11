@@ -34,6 +34,9 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  fl_chart: ^0.55.2
+  intl: ^0.20.2
+  font_awesome_flutter: ^10.5.0 # Use the latest version
 
 dev_dependencies:
   flutter_test:
@@ -91,5 +94,14 @@ flutter:
  
   assets:
     - assets/images/banking_banner.png
-    - assets/images/banking_banner_2.png
+    - assets/images/123456.webp
     - assets/images/ad1.png
+    - assets/images/gold-bg.jpg
+    - assets/images/app_icon.png
+    - assets/images/golf1.png
+    - assets/images/golf2.webp
+    - assets/images/golf3.webp
+    - assets/images/220389.jpg
+    - assets/images/team1.webp
+    - assets/images/team2.jpg
+    - assets/images/team3.jpg

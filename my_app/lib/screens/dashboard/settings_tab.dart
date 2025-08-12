@@ -111,14 +111,7 @@ class SettingsPage extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _buildBottomNavItem(Icons.home, 'Home', context, '/home'),
-                  _buildBottomNavItem(Icons.search, 'Search', context, '/search'),
-                  _buildBottomNavItem(Icons.settings, 'Settings', context, '/settings'),
-                ],
-              ),
+
             ),
           ),
         ],

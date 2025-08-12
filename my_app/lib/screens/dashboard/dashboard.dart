@@ -4,6 +4,11 @@ import 'home_tab.dart';
 import 'profile_tab.dart';
 import 'settings_tab.dart';
 import 'notifications.dart';
+import 'customer_list_page.dart';
+import 'hardware_list_page.dart';
+import 'simulator_list.dart';
+import 'game_video_list_page.dart';
+import '../../support/support_page.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -223,13 +228,14 @@ class DashboardContent extends StatelessWidget {
             mainAxisSpacing: 12,
             children: List.generate(6, (index) {
               final List<IconData> icons = [
-                Icons.golf_course,      // Simulator (golf simulator)
-                Icons.memory,           // Hardware (chip/memory icon)
+                Icons.golf_course,      // Simulator
+                Icons.memory,           // Hardware
                 Icons.people,           // Customer
-                Icons.videogame_asset,  // Game Replay (correct as is)
-                Icons.settings,         // Settings (most intuitive)
-                Icons.help_outline, 
+                Icons.videogame_asset,  // Game Replay
+                Icons.settings,         // Settings
+                Icons.help_outline,     // Support
               ];
+
               final List<String> labels = [
                 "Simulator",
                 "Hardware",
@@ -237,8 +243,8 @@ class DashboardContent extends StatelessWidget {
                 "Game Replay",
                 "Settings",
                 "Support",
-
               ];
+
               final List<Color> colors = [
                 Colors.greenAccent[400]!,
                 Colors.blueAccent[400]!,
@@ -248,40 +254,76 @@ class DashboardContent extends StatelessWidget {
                 Colors.tealAccent[400]!,
               ];
 
-              return Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: Colors.grey[850],
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.4),
-                      blurRadius: 6,
-                      offset: const Offset(2, 2),
-                    ),
-                  ],
-                  border: Border.all(
-                    color: colors[index].withOpacity(0.3),
-                    width: 1,
-                  ),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      icons[index],
-                      size: 30,
-                      color: colors[index],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      labels[index],
-                      style: TextStyle(
-                        color: Colors.grey[300],
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
+              return GestureDetector(
+                onTap: () {
+                  switch(index) {
+                    case 0: // Simulator
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) => const SimulatorListPage()
+                      ));
+                      break;
+                    case 1: // Hardware
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) => const HardwareListPage() // Create this page
+                      ));
+                      break;
+                    case 2: // Customer
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) => const CustomerListPage() // Create this page
+                      ));
+                      break;
+                    case 3: // Game Replay
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) => const GameVideoListPage() // Create this page
+                      ));
+                      break;
+                    case 4: // Settings
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) => SettingsPage()
+                      ));
+                      break;
+                    case 5: // Support
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) => SupportPage() // Create this page
+                      ));
+                      break;
+                  }
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: Colors.grey[850],
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.4),
+                        blurRadius: 6,
+                        offset: const Offset(2, 2),
                       ),
+                    ],
+                    border: Border.all(
+                      color: colors[index].withOpacity(0.3),
+                      width: 1,
                     ),
-                  ],
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        icons[index],
+                        size: 30,
+                        color: colors[index],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        labels[index],
+                        style: TextStyle(
+                          color: Colors.grey[300],
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             }),

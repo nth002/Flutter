@@ -190,37 +190,6 @@ class LoginPage extends StatelessWidget {
                   const SizedBox(height: 30),
 
                   // Social login options
-                  if (size.width > 400) // Only show on larger screens
-                    Column(
-                      children: [
-                        const Divider(color: Colors.grey),
-                        const SizedBox(height: 20),
-                        Text(
-                          "Or continue with",
-                          style: TextStyle(color: Colors.grey[400]),
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            IconButton(
-                              icon: Image.asset("assets/icons/google.png", width: 40),
-                              onPressed: () {},
-                            ),
-                            const SizedBox(width: 20),
-                            IconButton(
-                              icon: Image.asset("assets/icons/apple.png", width: 40),
-                              onPressed: () {},
-                            ),
-                            const SizedBox(width: 20),
-                            IconButton(
-                              icon: Image.asset("assets/icons/facebook.png", width: 40),
-                              onPressed: () {},
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
                 ],
               ),
             ),
